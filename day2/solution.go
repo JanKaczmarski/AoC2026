@@ -65,6 +65,8 @@ func computeLineDistance(line []byte) (int, error) {
 	return res, nil
 }
 
+// Compute total distance by assigning indexes to colors and computing the
+// travel cost with Modulo operations
 func SolvePart1(input io.Reader) (int, error) {
 	line, err := readLine(input)
 	if err != nil {
@@ -74,6 +76,12 @@ func SolvePart1(input io.Reader) (int, error) {
 	return computeLineDistance(line)
 }
 
+// The most optimal setup is rrrvvv...
+// The formula would be:
+// 1. Start with red (0), move all the reds to the front - they're travel dist between each is 6
+// 2. With all reds handled move to furthest element violet (5) and also move them to the front (after red)
+// 3. Do the same with furthest from violet (the idx will be 4)
+// 4. do this recursively, in the end use computeLineLength helper to get the longest travel distance
 func SolvePart2(input io.Reader) (int, error) {
 	line, err := readLine(input)
 	if err != nil {

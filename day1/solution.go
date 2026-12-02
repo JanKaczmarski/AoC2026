@@ -14,6 +14,9 @@ type countedKeys struct {
 	value int
 }
 
+// countRows counts how many times each row repeats in the file
+// it returns a special tuple struct with repetitions count of each row
+// is stored alongside of it
 func countRows(input io.Reader) ([]countedKeys, error) {
 	scanner := bufio.NewScanner(input)
 	counter := make(map[int]int)
@@ -46,6 +49,7 @@ func countRows(input io.Reader) ([]countedKeys, error) {
 	return counterSlice, nil
 }
 
+// Count rows -> sort rows -> take 3 largest ones
 func SolvePart1(input io.Reader) (int, error) {
 	counterSlice, err := countRows(input)
 	if err != nil {
@@ -63,6 +67,7 @@ func SolvePart1(input io.Reader) (int, error) {
 	return res, nil
 }
 
+// Count rows -> sort rows -> take 3 smallest ones
 func SolvePart2(input io.Reader) (int, error) {
 	counterSlice, err := countRows(input)
 	if err != nil {
