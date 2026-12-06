@@ -9,6 +9,7 @@ import (
 	"jankaczmarski/aoc2026/day1"
 	"jankaczmarski/aoc2026/day2"
 	"jankaczmarski/aoc2026/day3"
+	"jankaczmarski/aoc2026/day4"
 )
 
 type solverFunc func(io.Reader) (int, error)
@@ -21,9 +22,10 @@ type dayConfig struct {
 }
 
 var days = []dayConfig{
-	{day: 1, inputPath: "input/day1part1.txt", part1: day1.SolvePart1, part2: day1.SolvePart2},
-	{day: 2, inputPath: "input/day2part1.txt", part1: day2.SolvePart1, part2: day2.SolvePart2},
-	{day: 3, inputPath: "input/day3part1.txt", part1: day3.SolvePart1, part2: day3.SolvePart2},
+	{day: 1, inputPath: "input/day1.txt", part1: day1.SolvePart1, part2: day1.SolvePart2},
+	{day: 2, inputPath: "input/day2.txt", part1: day2.SolvePart1, part2: day2.SolvePart2},
+	{day: 3, inputPath: "input/day3.txt", part1: day3.SolvePart1, part2: day3.SolvePart2},
+	{day: 4, inputPath: "input/day4.txt", part1: day4.SolvePart1, part2: day4.SolvePart2},
 }
 
 func main() {
