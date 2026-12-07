@@ -10,6 +10,7 @@ import (
 	"jankaczmarski/aoc2026/day2"
 	"jankaczmarski/aoc2026/day3"
 	"jankaczmarski/aoc2026/day4"
+	"jankaczmarski/aoc2026/day5"
 )
 
 type solverFunc func(io.Reader) (int, error)
@@ -26,6 +27,7 @@ var days = []dayConfig{
 	{day: 2, inputPath: "input/day2.txt", part1: day2.SolvePart1, part2: day2.SolvePart2},
 	{day: 3, inputPath: "input/day3.txt", part1: day3.SolvePart1, part2: day3.SolvePart2},
 	{day: 4, inputPath: "input/day4.txt", part1: day4.SolvePart1, part2: day4.SolvePart2},
+	{day: 5, inputPath: "input/day5.txt", part1: day5.SolvePart1, part2: day5.SolvePart2},
 }
 
 func main() {
